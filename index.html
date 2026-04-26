@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kauf- und Leasingvergleich · 4 Laptops · Zentralbibliothek</title>
+    <meta name="description" content="Wirtschaftlichkeitsvergleich: Kauf vs. Leasing für 4 neue Laptops der Zentralbibliothek.">
+    <script>
+        (function(){var s=localStorage.getItem('klz-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:            #F5F1E8;
+            --surface:       #FDFBF7;
+            --surface-alt:   #EDE8DC;
+            --text:          #1C1F2E;
+            --text-muted:    #52596A;
+            --text-subtle:   #8A92A0;
+            --accent:        #A07C18;
+            --accent-light:  #F0E6C0;
+            --accent-dark:   #7A5E10;
+            --border:        #DDD7C8;
+            --border-light:  #ECE8DE;
+            --green:         #1A5C34;
+            --green-bg:      #E8F4EE;
+            --green-border:  #A8D4BB;
+            --red:           #7A2424;
+            --red-bg:        #F9EEEE;
+            --font-display:  'Cormorant Garamond', Georgia, serif;
+            --font-body:     'Outfit', system-ui, sans-serif;
+            --font-mono:     'DM Mono', 'Courier New', monospace;
+            --max-w:         980px;
+            --radius:        6px;
+            --radius-lg:     14px;
+            --shadow:        0 1px 4px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+            --shadow-md:     0 4px 16px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+            --t:             .2s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg:            #0D1018;
+            --surface:       #151820;
+            --surface-alt:   #1C2030;
+            --text:          #E4E0D8;
+            --text-muted:    #8E96AA;
+            --text-subtle:   #565E70;
+            --accent:        #D4A840;
+            --accent-light:  #1C1808;
+            --accent-dark:   #E8C060;
+            --border:        #242838;
+            --border-light:  #1C2030;
+            --green:         #5EC688;
+            --green-bg:      #08180F;
+            --green-border:  #1E4830;
+            --red:           #F08080;
+            --red-bg:        #180808;
+            --shadow:        0 1px 4px rgba(0,0,0,.3);
+            --shadow-md:     0 4px 16px rgba(0,0,0,.45);
+        }
+
+        html { font-size: 16px; scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background var(--t), color var(--t);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Layout ── */
+        .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+
+        section { padding: 4rem 0; }
+        section + section { border-top: 1px solid var(--border); }
+
+        /* ── Typography ── */
+        h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.18; color: var(--text); }
+        h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 600; letter-spacing: -.02em; }
+        h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 600; }
+        h3 { font-size: 1.3rem; font-weight: 500; }
+        p  { color: var(--text-muted); line-height: 1.8; }
+        strong { color: var(--text); font-weight: 600; }
+
+        .num { font-family: var(--font-mono); }
+
+        /* ── Top bar ── */
+        .topbar {
+            background: var(--text);
+            color: var(--bg);
+            padding: .35rem 1.5rem;
+            font-family: var(--font-mono);
+            font-size: .7rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .topbar-inner {
+            max-width: var(--max-w); margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem;
+        }
+        .topbar span:first-child { opacity: .5; }
+        .topbar span:nth-child(2) { color: var(--accent); }
+        .topbar span:last-child  { opacity: .5; }
+
+        /* ── Nav ── */
+        .nav {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: .6rem 1.5rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: background var(--t);
+        }
+        .nav-inner {
+            max-width: var(--max-w); margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+        }
+        .nav-brand {
+            font-family: var(--font-display);
+            font-size: 1.15rem; font-weight: 600;
+            color: var(--text); text-decoration: none;
+        }
+        .nav-brand em { color: var(--accent); font-style: normal; }
+        .nav-actions { display: flex; gap: .5rem; align-items: center; }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-flex; align-items: center; gap: .4rem;
+            padding: .4rem .9rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-family: var(--font-body); font-size: .8rem; font-weight: 500;
+            cursor: pointer; transition: all var(--t); white-space: nowrap;
+        }
+        .btn:hover { border-color: var(--accent); color: var(--accent); }
+        .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        .btn-primary {
+            background: var(--accent); border-color: var(--accent); color: #fff;
+        }
+        .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+
+        /* ── Section header ── */
+        .sec-head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 2.5rem; }
+        .sec-num {
+            font-family: var(--font-mono); font-size: .7rem; font-weight: 500;
+            letter-spacing: .08em; text-transform: uppercase;
+            color: var(--accent); background: var(--accent-light);
+            border: 1px solid var(--accent); padding: .2rem .6rem;
+            border-radius: var(--radius); flex-shrink: 0; margin-top: .45rem;
+        }
+        .sec-head-text h2 { margin-bottom: .2rem; }
+        .sec-head-text p { font-size: .875rem; }
+
+        /* ── Hero ── */
+        .hero {
+            padding: 5rem 0 4rem;
+            border-bottom: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 55% 70% at 90% 20%, var(--accent-light) 0%, transparent 65%);
+            opacity: .45;
+            pointer-events: none;
+        }
+        .hero-dot-bg {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 28px 28px;
+            opacity: .5;
+        }
+        .hero .container { position: relative; z-index: 1; }
+
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: .6rem;
+            font-family: var(--font-mono); font-size: .7rem; font-weight: 500;
+            letter-spacing: .15em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 1.5rem;
+        }
+        .hero-eyebrow::before {
+            content: ''; display: block; width: 22px; height: 1px; background: var(--accent);
+        }
+
+        .hero h1 { margin-bottom: 1.5rem; }
+        .hero h1 em { font-style: italic; color: var(--accent); }
+        .hero-lead {
+            font-size: 1.05rem; color: var(--text-muted);
+            max-width: 640px; line-height: 1.85; margin-bottom: 2.5rem;
+        }
+
+        .hero-meta {
+            display: flex; gap: 2.5rem; flex-wrap: wrap;
+            padding-top: 2rem; border-top: 1px solid var(--border);
+        }
+        .hero-meta-item { display: flex; flex-direction: column; gap: .2rem; }
+        .hero-meta-label {
+            font-size: .68rem; font-weight: 500; letter-spacing: .12em;
+            text-transform: uppercase; color: var(--text-subtle);
+        }
+        .hero-meta-value { font-weight: 500; color: var(--text); }
+
+        /* Hero fade-in */
+        .hero-eyebrow  { animation: fadeUp .5s .05s ease both; }
+        .hero h1       { animation: fadeUp .5s .15s ease both; }
+        .hero-lead     { animation: fadeUp .5s .25s ease both; }
+        .hero-meta     { animation: fadeUp .5s .35s ease both; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Device cards ── */
+        .cards-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+        }
+
+        .device-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: box-shadow var(--t), transform var(--t);
+            position: relative; overflow: hidden;
+        }
+        .device-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: var(--accent);
+        }
+        .device-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+        .card-badge {
+            display: inline-block;
+            font-family: var(--font-mono); font-size: .65rem; font-weight: 500;
+            letter-spacing: .1em; text-transform: uppercase;
+            color: var(--accent); background: var(--accent-light);
+            padding: .18rem .55rem; border-radius: var(--radius); margin-bottom: 1rem;
+        }
+        .device-card h3 { font-size: 1.25rem; margin-bottom: .2rem; }
+        .card-model { font-family: var(--font-mono); font-size: .78rem; color: var(--text-subtle); margin-bottom: 1.5rem; }
+
+        .spec-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: .65rem;
+            margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);
+        }
+        .spec-list li {
+            display: flex; justify-content: space-between; align-items: baseline;
+            font-size: .85rem; gap: 1rem;
+        }
+        .spec-label { color: var(--text-subtle); }
+        .spec-value { font-weight: 500; color: var(--text); text-align: right; }
+        .spec-value.mono { font-family: var(--font-mono); }
+
+        .card-price-row {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+        }
+        .card-price-label { font-size: .85rem; color: var(--text-muted); }
+        .card-price-value {
+            font-family: var(--font-mono); font-size: 1.2rem; font-weight: 500; color: var(--accent);
+        }
+
+        /* ── Calc blocks ── */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+        .calc-block {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); overflow: hidden;
+        }
+        .calc-head {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: .9rem 1.4rem; background: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+        }
+        .calc-head-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
+        .calc-head-tag {
+            font-family: var(--font-mono); font-size: .65rem; font-weight: 500;
+            letter-spacing: .08em; text-transform: uppercase; color: var(--text-subtle);
+        }
+        .calc-table { width: 100%; border-collapse: collapse; }
+        .calc-table td {
+            padding: .75rem 1.4rem; font-size: .875rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .calc-table tr:last-child td { border-bottom: none; }
+        .calc-table .td-label { color: var(--text-muted); }
+        .calc-table .td-val { text-align: right; font-family: var(--font-mono); font-weight: 500; }
+        .calc-table .total-row td {
+            background: var(--accent-light); font-weight: 600;
+        }
+        .calc-table .total-row .td-label { color: var(--text); }
+        .calc-table .total-row .td-val { color: var(--accent-dark); }
+
+        /* ── Comparison table ── */
+        .cmp-wrap {
+            overflow-x: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--border); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        .cmp-table {
+            width: 100%; border-collapse: collapse;
+            background: var(--surface); min-width: 560px;
+        }
+        .cmp-table thead th {
+            padding: .85rem 1.4rem;
+            font-family: var(--font-body); font-size: .68rem; font-weight: 600;
+            letter-spacing: .1em; text-transform: uppercase; color: var(--text-subtle);
+            background: var(--surface-alt); border-bottom: 2px solid var(--border);
+            text-align: left;
+        }
+        .cmp-table thead th:not(:first-child) { text-align: right; }
+        .cmp-table tbody tr { transition: background var(--t); }
+        .cmp-table tbody tr:hover { background: var(--surface-alt); }
+        .cmp-table tbody td {
+            padding: .8rem 1.4rem;
+            font-size: .875rem; border-bottom: 1px solid var(--border-light);
+        }
+        .cmp-table tbody tr:last-child td { border-bottom: none; }
+        .td-rowlabel { color: var(--text-muted); }
+        .td-num { text-align: right; font-family: var(--font-mono); font-weight: 500; color: var(--text); }
+
+        .cmp-divider td {
+            padding: .45rem 1.4rem;
+            background: var(--surface-alt); border-bottom: 1px solid var(--border);
+        }
+        .cmp-divider .td-rowlabel {
+            font-family: var(--font-mono); font-size: .65rem; font-weight: 500;
+            letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+        }
+        .cmp-highlight td { background: var(--green-bg); }
+        .cmp-highlight .td-rowlabel { color: var(--green); font-weight: 600; }
+        .cmp-highlight .td-num { color: var(--green); font-weight: 600; }
+        .cmp-diff td { background: var(--red-bg); }
+        .cmp-diff .td-rowlabel { color: var(--red); font-weight: 600; }
+        .cmp-diff .td-num { color: var(--red); font-weight: 600; }
+
+        /* ── Pros / Cons ── */
+        .proscons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+        .proscons-block {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); overflow: hidden;
+        }
+        .proscons-head {
+            padding: .9rem 1.5rem; background: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+        }
+        .proscons-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+        .tag-pos, .tag-neg {
+            font-family: var(--font-mono); font-size: .65rem; font-weight: 500;
+            letter-spacing: .1em; text-transform: uppercase; margin-bottom: .6rem;
+        }
+        .tag-pos { color: var(--green); }
+        .tag-neg { color: var(--red); }
+
+        .pros-list, .cons-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+        .pros-list li, .cons-list li {
+            display: flex; gap: .6rem; align-items: flex-start;
+            font-size: .855rem; color: var(--text-muted); line-height: 1.55;
+        }
+        .pros-list li::before {
+            content: '+'; font-family: var(--font-mono); font-weight: 600;
+            color: var(--green); flex-shrink: 0; line-height: 1.55;
+        }
+        .cons-list li::before {
+            content: '−'; font-family: var(--font-mono); font-weight: 600;
+            color: var(--red); flex-shrink: 0; line-height: 1.55;
+        }
+        .pc-divider { border: none; border-top: 1px solid var(--border); margin: .2rem 0; }
+
+        /* ── Recommendation ── */
+        .rec-box {
+            border: 2px solid var(--green-border);
+            background: var(--green-bg);
+            border-radius: var(--radius-lg);
+            padding: 3rem 3.5rem;
+            position: relative; overflow: hidden;
+        }
+        .rec-box::after {
+            content: '✓';
+            position: absolute; top: 1.5rem; right: 2rem;
+            font-size: 5rem; font-weight: 700;
+            color: var(--green); opacity: .08;
+            font-family: var(--font-display);
+            line-height: 1; pointer-events: none;
+        }
+        .rec-verdict {
+            display: inline-flex; align-items: center; gap: .5rem;
+            font-family: var(--font-mono); font-size: .72rem; font-weight: 500;
+            letter-spacing: .12em; text-transform: uppercase;
+            color: var(--green); background: var(--surface);
+            border: 1px solid var(--green-border);
+            padding: .3rem .8rem; border-radius: var(--radius); margin-bottom: 1.25rem;
+        }
+        .rec-box h3 { font-size: clamp(1.4rem, 3vw, 2rem); color: var(--green); margin-bottom: 1rem; }
+        .rec-box p { color: var(--text); max-width: 640px; }
+        .rec-box p + p { margin-top: .85rem; }
+
+        /* ── Fazit ── */
+        .fazit-inner {
+            background: var(--surface-alt);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 1.5rem 2rem;
+        }
+        .fazit-inner p + p { margin-top: .75rem; }
+
+        /* ── Footer ── */
+        footer {
+            background: var(--surface-alt); border-top: 1px solid var(--border);
+            padding: 2rem 1.5rem; margin-top: .5rem;
+        }
+        .footer-inner {
+            max-width: var(--max-w); margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: .75rem;
+        }
+        .footer-inner span { font-size: .8rem; color: var(--text-subtle); }
+
+        /* ── Responsive ── */
+        @media (max-width: 720px) {
+            .cards-grid, .two-col, .proscons-grid { grid-template-columns: 1fr; }
+            .hero { padding: 3rem 0 2.5rem; }
+            section { padding: 2.75rem 0; }
+            .hero-meta { flex-direction: column; gap: 1rem; }
+            .sec-head { flex-direction: column; gap: .5rem; }
+            .rec-box { padding: 2rem 1.5rem; }
+            .fazit-inner { padding: 1.2rem 1.4rem; }
+            .topbar-inner { flex-direction: column; gap: .1rem; text-align: center; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 1rem; }
+            .nav { padding: .5rem 1rem; }
+        }
+
+        /* ── Print ── */
+        @media print {
+            .topbar, .nav, .btn { display: none !important; }
+            body { background: #fff; }
+            :root {
+                --bg: #fff; --surface: #fff; --surface-alt: #f5f5f5;
+                --text: #000; --text-muted: #333; --text-subtle: #666;
+                --accent: #7A5E10; --accent-light: #f0e8d0; --accent-dark: #5A4008;
+                --border: #ddd; --border-light: #eee;
+                --green: #1A5C34; --green-bg: #e8f4ee; --green-border: #7ab890;
+                --red: #7A2424; --red-bg: #f9eeee;
+                --shadow: none; --shadow-md: none;
+            }
+            section { page-break-inside: avoid; padding: 1.5rem 0; }
+            section + section { border-top: 1px solid #ddd; }
+            .cards-grid, .two-col, .proscons-grid { grid-template-columns: 1fr 1fr; }
+            .cmp-wrap { overflow: visible; }
+            .device-card:hover { transform: none; }
+            .hero::after, .hero-dot-bg { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar" role="banner">
+    <div class="topbar-inner">
+        <span>Wirtschaftlichkeitsvergleich</span>
+        <span>Zentralbibliothek &mdash; Beschaffung 4 Laptops</span>
+        <span>Lernfeld 3 &middot; 2025</span>
+    </div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" aria-label="Seitennavigation">
+    <div class="nav-inner">
+        <a href="#hero" class="nav-brand">Kauf<em> · </em>Leasing</a>
+        <div class="nav-actions">
+            <button class="btn" id="themeBtn" onclick="toggleTheme()" aria-label="Farbschema wechseln">
+                <span id="themeIcon" aria-hidden="true">☽</span>
+                <span id="themeLabel">Dunkel</span>
+            </button>
+            <button class="btn btn-primary" onclick="window.print()" aria-label="Als PDF drucken">
+                ↓&thinsp;Als PDF drucken
+            </button>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero" aria-labelledby="hero-h1">
+    <div class="hero-dot-bg" aria-hidden="true"></div>
+    <div class="container">
+        <div class="hero-eyebrow">Wirtschaftlichkeitsvergleich</div>
+        <h1 id="hero-h1">Kauf- und<br><em>Leasingvergleich</em></h1>
+        <p class="hero-lead">
+            Die Zentralbibliothek benötigt vier neue Laptops zur Sicherstellung des laufenden Betriebs.
+            Diese Analyse vergleicht systematisch die Beschaffungsvarianten Kauf und Leasing auf Basis
+            realer Konditionen und leitet daraus eine wirtschaftlich begründete Empfehlung ab.
+        </p>
+        <div class="hero-meta">
+            <div class="hero-meta-item">
+                <span class="hero-meta-label">Betrachtete Modelle</span>
+                <span class="hero-meta-value">2 Modelle</span>
+            </div>
+            <div class="hero-meta-item">
+                <span class="hero-meta-label">Anzahl Geräte</span>
+                <span class="hero-meta-value">je 4 Stück</span>
+            </div>
+            <div class="hero-meta-item">
+                <span class="hero-meta-label">Leasinglaufzeit</span>
+                <span class="hero-meta-value">48 Monate</span>
+            </div>
+            <div class="hero-meta-item">
+                <span class="hero-meta-label">Methode</span>
+                <span class="hero-meta-value">Gesamtkostenvergleich</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ 01 AUSGANGSSITUATION ════════════════════════════════════════════════ -->
+<section id="ausgangssituation" aria-labelledby="s1-h">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-num" aria-hidden="true">01</span>
+            <div class="sec-head-text">
+                <h2 id="s1-h">Ausgangssituation</h2>
+                <p>Anlass und Rahmenbedingungen der Beschaffungsentscheidung</p>
+            </div>
+        </div>
+        <p>
+            Die Zentralbibliothek plant die Anschaffung von vier neuen Laptops, da die vorhandene
+            Ausstattung den aktuellen Anforderungen an Leistung, Zuverlässigkeit und
+            Softwarekompatibilität nicht mehr gerecht wird.
+        </p>
+        <br>
+        <p>
+            Für die Beschaffung kommen zwei Finanzierungsformen in Betracht: der direkte <strong>Kauf</strong>
+            sowie das operative <strong>Leasing</strong>. Beim Kauf trägt die Bibliothek einmalig die vollen
+            Anschaffungskosten und wird unmittelbar Eigentümerin der Geräte. Beim Leasing werden die Geräte
+            gegen monatliche Raten über eine vereinbarte Laufzeit genutzt &mdash; das Eigentum verbleibt
+            während der gesamten Vertragsdauer beim Leasinggeber.
+        </p>
+        <br>
+        <p>
+            Um eine sachgerechte und wirtschaftlich fundierte Entscheidung treffen zu können, werden beide
+            Varianten anhand der Gesamtkosten, der Eigentumsverhältnisse sowie der Planbarkeit der Ausgaben
+            gegenübergestellt.
+        </p>
+    </div>
+</section>
+
+<!-- ═══ 02 MODELLE ══════════════════════════════════════════════════════════ -->
+<section id="modelle" aria-labelledby="s2-h">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-num" aria-hidden="true">02</span>
+            <div class="sec-head-text">
+                <h2 id="s2-h">Betrachtete Modelle</h2>
+                <p>Zwei aktuelle Laptops im Überblick</p>
+            </div>
+        </div>
+        <div class="cards-grid">
+
+            <!-- Samsung -->
+            <article class="device-card" aria-label="Samsung Galaxy Book6 NP740V">
+                <span class="card-badge">Modell A &middot; Windows</span>
+                <h3>Samsung Galaxy Book6</h3>
+                <div class="card-model">NP740V</div>
+                <ul class="spec-list">
+                    <li><span class="spec-label">Display</span><span class="spec-value">14&thinsp;&Prime; AMOLED, 2,8K</span></li>
+                    <li><span class="spec-label">Prozessor</span><span class="spec-value">Intel Core Ultra</span></li>
+                    <li><span class="spec-label">Arbeitsspeicher</span><span class="spec-value">16 GB LPDDR5x</span></li>
+                    <li><span class="spec-label">Speicher</span><span class="spec-value">512 GB NVMe SSD</span></li>
+                    <li><span class="spec-label">Betriebssystem</span><span class="spec-value">Windows 11 Home</span></li>
+                    <li><span class="spec-label">Leasingrate</span><span class="spec-value mono">61,90 &euro;&thinsp;/ Monat</span></li>
+                </ul>
+                <div class="card-price-row">
+                    <span class="card-price-label">Kaufpreis pro Gerät</span>
+                    <span class="card-price-value">1.049,99 &euro;</span>
+                </div>
+            </article>
+
+            <!-- Apple -->
+            <article class="device-card" aria-label="Apple MacBook Air 15 Zoll M5">
+                <span class="card-badge">Modell B &middot; macOS</span>
+                <h3>Apple MacBook Air 15&Prime;</h3>
+                <div class="card-model">M5 &middot; 2025</div>
+                <ul class="spec-list">
+                    <li><span class="spec-label">Display</span><span class="spec-value">15,3&thinsp;&Prime; Liquid Retina</span></li>
+                    <li><span class="spec-label">Chip</span><span class="spec-value">Apple M5 (10-Core)</span></li>
+                    <li><span class="spec-label">Arbeitsspeicher</span><span class="spec-value">16 GB Unified Memory</span></li>
+                    <li><span class="spec-label">Speicher</span><span class="spec-value">256 GB SSD</span></li>
+                    <li><span class="spec-label">Betriebssystem</span><span class="spec-value">macOS Sequoia</span></li>
+                    <li><span class="spec-label">Leasingrate</span><span class="spec-value mono">43,95 &euro;&thinsp;/ Monat</span></li>
+                </ul>
+                <div class="card-price-row">
+                    <span class="card-price-label">Kaufpreis pro Gerät</span>
+                    <span class="card-price-value">1.329,99 &euro;</span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ 03 KAUFKALKULATION ══════════════════════════════════════════════════ -->
+<section id="kauf" aria-labelledby="s3-h">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-num" aria-hidden="true">03</span>
+            <div class="sec-head-text">
+                <h2 id="s3-h">Kaufkalkulation</h2>
+                <p>Einmaliger Anschaffungsaufwand für 4 Geräte</p>
+            </div>
+        </div>
+        <p style="margin-bottom:2rem;">
+            Beim Kauf wird der vollständige Kaufpreis bei der Anschaffung beglichen. Es fallen keine
+            weiteren laufenden Zahlungen an. Die Geräte gehen unmittelbar in das Eigentum der
+            Zentralbibliothek über.
+        </p>
+        <div class="two-col">
+
+            <div class="calc-block">
+                <div class="calc-head">
+                    <span class="calc-head-title">Samsung Galaxy Book6 NP740V</span>
+                    <span class="calc-head-tag">Kauf</span>
+                </div>
+                <table class="calc-table" aria-label="Kaufkalkulation Samsung">
+                    <tr><td class="td-label">Preis pro Gerät</td><td class="td-val">1.049,99 &euro;</td></tr>
+                    <tr><td class="td-label">Anzahl Geräte</td><td class="td-val">&times; 4</td></tr>
+                    <tr class="total-row">
+                        <td class="td-label">Gesamtbetrag Kauf</td>
+                        <td class="td-val">4.199,96 &euro;</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="calc-block">
+                <div class="calc-head">
+                    <span class="calc-head-title">Apple MacBook Air 15&Prime; M5</span>
+                    <span class="calc-head-tag">Kauf</span>
+                </div>
+                <table class="calc-table" aria-label="Kaufkalkulation Apple">
+                    <tr><td class="td-label">Preis pro Gerät</td><td class="td-val">1.329,99 &euro;</td></tr>
+                    <tr><td class="td-label">Anzahl Geräte</td><td class="td-val">&times; 4</td></tr>
+                    <tr class="total-row">
+                        <td class="td-label">Gesamtbetrag Kauf</td>
+                        <td class="td-val">5.319,96 &euro;</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ 04 LEASINGKALKULATION ═══════════════════════════════════════════════ -->
+<section id="leasing" aria-labelledby="s4-h">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-num" aria-hidden="true">04</span>
+            <div class="sec-head-text">
+                <h2 id="s4-h">Leasingkalkulation</h2>
+                <p>Monatliche Raten und Gesamtaufwand über 48 Monate</p>
+            </div>
+        </div>
+        <p style="margin-bottom:2rem;">
+            Beim Leasing werden die Geräte für einen festgelegten Zeitraum von <strong>48 Monaten</strong>
+            gegen monatliche Raten genutzt. Am Ende der Laufzeit erfolgt kein Eigentumsübergang &mdash;
+            die Geräte werden zurückgegeben oder der Vertrag wird neu verhandelt.
+        </p>
+        <div class="two-col">
+
+            <div class="calc-block">
+                <div class="calc-head">
+                    <span class="calc-head-title">Samsung Galaxy Book6 NP740V</span>
+                    <span class="calc-head-tag">Leasing</span>
+                </div>
+                <table class="calc-table" aria-label="Leasingkalkulation Samsung">
+                    <tr><td class="td-label">Monatsrate pro Gerät</td><td class="td-val">61,90 &euro;</td></tr>
+                    <tr><td class="td-label">Laufzeit</td><td class="td-val">48 Monate</td></tr>
+                    <tr><td class="td-label">Gesamtkosten pro Gerät</td><td class="td-val">2.971,20 &euro;</td></tr>
+                    <tr><td class="td-label">Anzahl Geräte</td><td class="td-val">&times; 4</td></tr>
+                    <tr class="total-row">
+                        <td class="td-label">Leasingkosten gesamt</td>
+                        <td class="td-val">11.884,80 &euro;</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="calc-block">
+                <div class="calc-head">
+                    <span class="calc-head-title">Apple MacBook Air 15&Prime; M5</span>
+                    <span class="calc-head-tag">Leasing</span>
+                </div>
+                <table class="calc-table" aria-label="Leasingkalkulation Apple">
+                    <tr><td class="td-label">Monatsrate pro Gerät</td><td class="td-val">43,95 &euro;</td></tr>
+                    <tr><td class="td-label">Laufzeit</td><td class="td-val">48 Monate</td></tr>
+                    <tr><td class="td-label">Gesamtkosten pro Gerät</td><td class="td-val">2.109,60 &euro;</td></tr>
+                    <tr><td class="td-label">Anzahl Geräte</td><td class="td-val">&times; 4</td></tr>
+                    <tr class="total-row">
+                        <td class="td-label">Leasingkosten gesamt</td>
+                        <td class="td-val">8.438,40 &euro;</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ 05 KOSTENVERGLEICH ══════════════════════════════════════════════════ -->
+<section id="vergleich" aria-labelledby="s5-h">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-num" aria-hidden="true">05</span>
+            <div class="sec-head-text">
+                <h2 id="s5-h">Direkter Kostenvergleich</h2>
+                <p>Gegenüberstellung aller relevanten Kostenpositionen</p>
+            </div>
+        </div>
+        <div class="cmp-wrap" role="region" aria-label="Kostenvergleichstabelle" tabindex="0">
+            <table class="cmp-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Kostenposition</th>
+                        <th scope="col">Samsung Galaxy Book6 NP740V</th>
+                        <th scope="col">Apple MacBook Air 15&Prime; M5</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="cmp-divider">
+                        <td colspan="3" class="td-rowlabel">Kauf</td>
+                    </tr>
+                    <tr>
+                        <td class="td-rowlabel">Kaufpreis pro Gerät</td>
+                        <td class="td-num">1.049,99 &euro;</td>
+                        <td class="td-num">1.329,99 &euro;</td>
+                    </tr>
+                    <tr class="cmp-highlight">
+                        <td class="td-rowlabel">Gesamtkosten Kauf (4 Geräte)</td>
+                        <td class="td-num">4.199,96 &euro;</td>
+                        <td class="td-num">5.319,96 &euro;</td>
+                    </tr>
+                    <tr class="cmp-divider">
+                        <td colspan="3" class="td-rowlabel">Leasing (48 Monate)</td>
+                    </tr>
+                    <tr>
+                        <td class="td-rowlabel">Monatsrate pro Gerät</td>
+                        <td class="td-num">61,90 &euro;</td>
+                        <td class="td-num">43,95 &euro;</td>
+                    </tr>
+                    <tr>
+                        <td class="td-rowlabel">Gesamtkosten pro Gerät</td>
+                        <td class="td-num">2.971,20 &euro;</td>
+                        <td class="td-num">2.109,60 &euro;</td>
+                    </tr>
+                    <tr>
+                        <td class="td-rowlabel">Gesamtkosten Leasing (4 Geräte)</td>
+                        <td class="td-num">11.884,80 &euro;</td>
+                        <td class="td-num">8.438,40 &euro;</td>
+                    </tr>
+                    <tr class="cmp-divider">
+                        <td colspan="3" class="td-rowlabel">Mehrkosten durch Leasing</td>
+                    </tr>
+                    <tr class="cmp-diff">
+                        <td class="td-rowlabel">Differenz Leasing &minus; Kauf</td>
+                        <td class="td-num">+ 7.684,84 &euro;</td>
+                        <td class="td-num">+ 3.118,44 &euro;</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ 06 BEWERTUNG ════════════════════════════════════════════════════════ -->
+<section id="bewertung" aria-labelledby="s6-h">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-num" aria-hidden="true">06</span>
+            <div class="sec-head-text">
+                <h2 id="s6-h">Bewertung</h2>
+                <p>Vor- und Nachteile beider Beschaffungsvarianten</p>
+            </div>
+        </div>
+        <div class="proscons-grid">
+
+            <div class="proscons-block">
+                <div class="proscons-head"><h3>Kauf</h3></div>
+                <div class="proscons-body">
+                    <div>
+                        <div class="tag-pos">Vorteile</div>
+                        <ul class="pros-list">
+                            <li>Deutlich geringere Gesamtkosten über die Nutzungsdauer</li>
+                            <li>Eigentum geht vollständig an die Zentralbibliothek über</li>
+                            <li>Keine laufenden Zahlungsverpflichtungen nach der Anschaffung</li>
+                            <li>Freie Bestimmung von Nutzungsdauer und Abschreibung</li>
+                            <li>Vollständige Kontrolle über Konfiguration und Einsatz</li>
+                        </ul>
+                    </div>
+                    <hr class="pc-divider">
+                    <div>
+                        <div class="tag-neg">Nachteile</div>
+                        <ul class="cons-list">
+                            <li>Höherer Kapitalbedarf zum Anschaffungszeitpunkt</li>
+                            <li>Wertverlust und technische Veralterung sind selbst zu tragen</li>
+                            <li>Wartung und Reparatur eigenständig zu organisieren</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="proscons-block">
+                <div class="proscons-head"><h3>Leasing</h3></div>
+                <div class="proscons-body">
+                    <div>
+                        <div class="tag-pos">Vorteile</div>
+                        <ul class="pros-list">
+                            <li>Planbare, gleichmäßige Monatsraten schonen die Liquidität</li>
+                            <li>Keine hohe Einmalzahlung notwendig</li>
+                            <li>Technologieerneuerung nach Vertragsende möglich</li>
+                            <li>Teils inklusive Serviceleistungen des Leasinggebers</li>
+                        </ul>
+                    </div>
+                    <hr class="pc-divider">
+                    <div>
+                        <div class="tag-neg">Nachteile</div>
+                        <ul class="cons-list">
+                            <li>Deutlich höhere Gesamtkosten über die gesamte Laufzeit</li>
+                            <li>Kein Eigentumsübergang &mdash; Geräte bleiben Eigentum des Leasinggebers</li>
+                            <li>Vertragliche Bindung über 48 Monate ohne Flexibilität</li>
+                            <li>Mögliche Nutzungseinschränkungen durch Leasingbedingungen</li>
+                            <li>Rückgabe oder Anschlussvertrag nach Laufzeitende erforderlich</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ 07 EMPFEHLUNG ═══════════════════════════════════════════════════════ -->
+<section id="empfehlung" aria-labelledby="s7-h">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-num" aria-hidden="true">07</span>
+            <div class="sec-head-text">
+                <h2 id="s7-h">Empfehlung</h2>
+                <p>Begründetes Ergebnis der Wirtschaftlichkeitsanalyse</p>
+            </div>
+        </div>
+        <div class="rec-box" role="region" aria-label="Empfehlung: Kauf">
+            <div class="rec-verdict" aria-hidden="true">&#8594;&ensp;Empfehlung: Kauf</div>
+            <h3>Die Zentralbibliothek sollte die vier Laptops kaufen.</h3>
+            <p>
+                Der Wirtschaftlichkeitsvergleich zeigt eindeutig: Bei beiden Modellen sind die
+                Gesamtkosten beim Kauf erheblich geringer als beim Leasing. Für das
+                Samsung Galaxy Book6&nbsp;NP740V übersteigen die Leasingkosten den Kaufpreis um
+                <strong class="num">7.684,84 &euro;</strong>; beim Apple MacBook Air 15&Prime; M5
+                beträgt der Mehraufwand durch Leasing <strong class="num">3.118,44 &euro;</strong>
+                &mdash; jeweils bezogen auf vier Geräte über 48 Monate.
+            </p>
+            <p>
+                Darüber hinaus gehen die Geräte beim Kauf unmittelbar in das Eigentum der
+                Zentralbibliothek über. Dies ermöglicht eine langfristige, uneingeschränkte Nutzung
+                ohne vertragliche Bindungen. Das Leasing bietet zwar planbare monatliche Raten und
+                erleichtert die kurzfristige Liquiditätsplanung, ist in diesem konkreten Fall
+                jedoch aus wirtschaftlicher Sicht klar nachteilig. Der Kauf stellt daher die
+                sachlich und finanziell überlegene Entscheidung dar.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ 08 FAZIT ════════════════════════════════════════════════════════════ -->
+<section id="fazit" aria-labelledby="s8-h">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-num" aria-hidden="true">08</span>
+            <div class="sec-head-text">
+                <h2 id="s8-h">Fazit</h2>
+                <p>Zusammenfassung der wesentlichen Ergebnisse</p>
+            </div>
+        </div>
+        <div class="fazit-inner">
+            <p>
+                Die vorliegende Wirtschaftlichkeitsbetrachtung hat gezeigt, dass die Beschaffung
+                von vier Laptops für die Zentralbibliothek durch Kauf die deutlich
+                kostengünstigere Option darstellt &mdash; sowohl beim Samsung Galaxy Book6 NP740V
+                als auch beim Apple MacBook Air 15&Prime; M5.
+            </p>
+            <p>
+                Beim Samsung-Modell beläuft sich der Kaufgesamtpreis auf
+                <span class="num">4.199,96 &euro;</span>, während die Leasingvariante über
+                48&nbsp;Monate insgesamt <span class="num">11.884,80 &euro;</span> kostet &mdash;
+                ein Mehraufwand von <span class="num">7.684,84 &euro;</span>.
+                Beim Apple MacBook Air stehen <span class="num">5.319,96 &euro;</span> Kaufpreis
+                einem Leasingaufwand von <span class="num">8.438,40 &euro;</span> gegenüber,
+                was einer Differenz von <span class="num">3.118,44 &euro;</span> entspricht.
+            </p>
+            <p>
+                In beiden Fällen ist Leasing wirtschaftlich deutlich ungünstiger. Der Kauf der
+                Geräte stellt daher die sachlich begründete und wirtschaftlich überlegene
+                Entscheidung für die Zentralbibliothek dar.
+            </p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-inner">
+        <span>Wirtschaftlichkeitsvergleich &middot; Zentralbibliothek &middot; Beschaffung 4 Laptops</span>
+        <span>Alle Preisangaben inkl. MwSt. &middot; Leasingkonditionen gem. Angebot</span>
+    </div>
+</footer>
+
+<script>
+    function toggleTheme() {
+        var html  = document.documentElement;
+        var isDark = html.getAttribute('data-theme') === 'dark';
+        html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        document.getElementById('themeIcon').textContent  = isDark ? '☽' : '☀';
+        document.getElementById('themeLabel').textContent = isDark ? 'Dunkel' : 'Hell';
+        localStorage.setItem('klz-theme', isDark ? 'light' : 'dark');
+    }
+
+    // Sync button label with restored theme
+    (function() {
+        if (document.documentElement.getAttribute('data-theme') === 'dark') {
+            document.getElementById('themeIcon').textContent  = '☀';
+            document.getElementById('themeLabel').textContent = 'Hell';
+        }
+    })();
+</script>
+</body>
+</html>
